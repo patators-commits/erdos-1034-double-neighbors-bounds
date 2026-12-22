@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1034DoubleNeighbors.erdos_1034_k4_free_sqrt2_lower_bound",
+    "Erdos1034DoubleNeighbors.erdos_1034_k4_free_fin_ncard_lower_bound",
+    "Erdos1034DoubleNeighbors.erdos_1034_general_quarter_lower_bound",
+    "Erdos1034DoubleNeighbors.erdos_1034_triangle_degree_sum_bound"
+  ],
+  "definition_names": [
+    "Erdos1034DoubleNeighbors.JoinedToTwo"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
