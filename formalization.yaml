@@ -4,7 +4,15 @@ version: "v0.4"
 project:
   name: "erdos-1034-double-neighbors-bounds"
   description: >-
-    Machine-checked Lean 4 formalization of unconditional all-finite-n lower bounds for Erdos-Faudree Problem #1034, establishing (sqrt(2) - 1) n < |Y| for K_4-free graphs, n + 6 < 4 |Y| for general graphs, and ((1 + sqrt(3)) / 2) n for triangle degree sums.
+    Machine-checked Lean 4.37.1 + Mathlib v4.37.1 formalization presenting unconditional
+    all-finite-n lower bounds for Erdos-Faudree Problem #1034 on the number of vertices adjacent
+    to at least two vertices of a triangle in graphs with |E(G)| > |V|^2 / 4. Proves with zero
+    flag-algebra certificates that every finite K_4-free graph with |V|^2 < 4 |E(G)| contains a
+    triangle T and double-neighbor set Y satisfying (sqrt(2) - 1) |V| < |Y| (both for general
+    Fintype V and in the Fin n / G.edgeSet.ncard signature matching Google DeepMind's
+    FormalConjectures/ErdosProblems/1034.lean), every finite graph with |V|^2 < 4 |E(G)| satisfies
+    |V| + 6 < 4 |Y| for some triangle T, and every finite graph with |V|^2 < 4 |E(G)| contains a
+    triangle whose degree sum strictly exceeds ((1 + sqrt(3)) / 2) |V|.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -16,39 +24,66 @@ classification:
   msc2020: ['05C35', '05C07']
 
 sources:
-  - title: "Elementary Flag-Free Lower Bounds and K_4-Free Threshold Progress on Erdos-Faudree Problem 1034"
+  - title: "Elementary Flag-Free Lower Bounds and K_4-Free (sqrt(2) - 1) n Threshold Progress on Erdos-Faudree Problem 1034"
     authors:
       - "Aleksei Voskresenskii"
-    type: "other"
-    location: "Original formal mathematical results on Erdos Problem 1034 (general and K_4-free double-neighbor thresholds)"
-    relationship: "formalizes"
+    type: "original-proof"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Establishes the unconditional all-finite-n K_4-free lower bound (sqrt(2) - 1) n < |Y|,
-      the general all-finite-n lower bound n + 6 < 4 |Y|, and the triangle degree-sum bound
-      ((1 + sqrt(3)) / 2) n < deg(x) + deg(y) + deg(z) via elementary harmonic edge weighting.
-  - title: "Erdos Problem 1034"
+      First presentation of these three all-finite-n lower bounds in this Lean 4 formalization
+      (no separate external manuscript exists). Establishes via elementary harmonic edge weighting
+      and Cauchy-Schwarz double counting: (1) the unconditional all-finite-n K_4-free lower bound
+      (sqrt(2) - 1) |V| < |Y| whenever |V|^2 < 4 |E(G)| (complementing Ma and Tang's K_4-free
+      upper-bound construction (2*sqrt(3) - 3 + o(1)) n), (2) the general all-finite-n lower bound
+      |V| + 6 < 4 |Y| whenever |V|^2 < 4 |E(G)|, and (3) the triangle degree-sum lower bound
+      ((1 + sqrt(3)) / 2) |V| < deg(x) + deg(y) + deg(z) whenever |V|^2 < 4 |E(G)|. Broader
+      literature novelty beyond the cited works has not been established by an independent
+      exhaustive literature survey.
+  - title: "Erdos Problem #1034"
     authors:
-      - "Paul Erdos"
-      - "Ralph Faudree"
+      - "Thomas F. Bloom"
     id: "https://www.erdosproblems.com/1034"
     type: "other"
-    location: "Erdos Problems Database, Problem 1034"
-    relationship: "extends"
+    location: "Erdos Problems Database, Problem #1034 (posing the Erdos-Faudree threshold question)"
+    relationship: "background"
+    note: >-
+      Records Erdos and Faudree's problem on the minimum guaranteed double-neighbor count |Y| of a
+      triangle in graphs with > n^2 / 4 edges, along with known upper-bound constructions.
+    author_endorsement: "not-contacted"
   - title: "On Erdos problem #1034"
     authors:
       - "Jie Ma"
       - "Quanyu Tang"
+    id: "https://www.erdosproblems.com/1034"
     type: "paper"
-    location: "Preprint (2025), upper-bound constructions for general and K_4-free graphs"
+    location: "2025 construction note cited on erdosproblems.com/1034 (general and K_4-free upper-bound constructions)"
     relationship: "background"
+    note: >-
+      Constructs general graphs disproving the original (> 1/2) threshold and K_4-free graphs
+      establishing an asymptotic upper bound of (2*sqrt(3) - 3 + o(1)) n on the guaranteed
+      double-neighbor count |Y|.
+    author_endorsement: "not-contacted"
 
-
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1034.lean"
+    relationship: "other"
+    note: >-
+      This package is standalone and imports only Mathlib; the connection to
+      FormalConjectures/ErdosProblems/1034.lean is limited to matching its Fin n vertex type and
+      (n : Real)^2 / 4 < (G.edgeSet.ncard : Real) statement format in
+      erdos_1034_k4_free_fin_ncard_lower_bound.
 
 status:
   scope: >-
-    Complete sorry-free formalization of elementary harmonic edge-weight double counting for Erdos-Faudree Problem #1034: (sqrt(2) - 1) |V| < |Y| for all finite K_4-free graphs with |V|^2 < 4 |E(G)| (in both general Fintype and FormalConjectures Fin n / edgeSet.ncard signatures), |V| + 6 < 4 |Y| for all finite graphs with |V|^2 < 4 |E(G)|, and ((1 + sqrt(3)) / 2) |V| < deg(x) + deg(y) + deg(z).
+    Complete sorry-free formalization of all four advertised theorems in Challenge.lean via
+    elementary harmonic edge-weight double counting: (1) (sqrt(2) - 1) |V| < |Y| for all finite
+    K_4-free graphs with |V|^2 < 4 |E(G)|; (2) the Fin n / G.edgeSet.ncard specialization of the
+    K_4-free (sqrt(2) - 1) n lower bound matching the statement format of
+    FormalConjectures/ErdosProblems/1034.lean; (3) |V| + 6 < 4 |Y| for all finite graphs with
+    |V|^2 < 4 |E(G)|; and (4) ((1 + sqrt(3)) / 2) |V| < deg(x) + deg(y) + deg(z) for some triangle
+    (x, y, z) in every finite graph with |V|^2 < 4 |E(G)|. Closing the remaining gap up to the
+    Ma-Tang upper-bound constants is outside the scope of this formalization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -66,7 +101,7 @@ automation:
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
         Adversarial multi-model mathematical proof synthesis, automated rational/exact
-        counterexample falsification suite, quantifier court auditing, and complete
+        counterexample falsification suite, quantifier auditing, and complete
         Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
         (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
       cost:
@@ -84,41 +119,45 @@ automation:
 
 fidelity:
   divergences: >-
-    none
+    None from standard finite simple-graph conventions in Mathlib (SimpleGraph, CliqueFree 4,
+    IsNClique 3, edgeFinset.card, and edgeSet.ncard). Both the polymorphic Fintype V formulation
+    and the Fin n / edgeSet.ncard statement format of FormalConjectures/ErdosProblems/1034.lean
+    are included directly in Challenge.lean.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii (no external human peer review prior to
+    submission): audited every definition and theorem signature in Challenge.lean for non-vacuity
+    and quantifier fidelity against Erdos Problem #1034 and FormalConjectures/ErdosProblems/1034.lean,
+    verified absence of sorry, native_decide, or custom axioms across all proof modules, and
+    checked definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
 
 alignment:
   namespace: "Erdos1034DoubleNeighbors"
   statements:
-    - source: "K_4-free all-finite-n lower bound (sqrt(2) - 1) |V| < |Y| for Erdos Problem #1034"
+    - source: "Original proof: K_4-free all-finite-n lower bound (sqrt(2) - 1) |V| < |Y| for Erdos Problem #1034"
       lean: "Erdos1034DoubleNeighbors.erdos_1034_k4_free_sqrt2_lower_bound"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally without flag algebras"
-    - source: "Fin n / edgeSet.ncard K_4-free lower bound matching FormalConjectures/ErdosProblems/1034.lean"
+      note: "Proves unconditionally for all finite K_4-free graphs with |V|^2 < 4 |E(G)| without flag algebras."
+    - source: "Original proof (statement format matching FormalConjectures/ErdosProblems/1034.lean): Fin n / edgeSet.ncard K_4-free lower bound"
       lean: "Erdos1034DoubleNeighbors.erdos_1034_k4_free_fin_ncard_lower_bound"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
-    - source: "General all-finite-n lower bound |V| + 6 < 4 |Y| for Erdos Problem #1034"
+      note: "Proves (sqrt(2) - 1) n < |Y| for all n : Nat and K_4-free G : SimpleGraph (Fin n) with n^2 / 4 < |E(G)|."
+    - source: "Original proof: General all-finite-n lower bound |V| + 6 < 4 |Y| for Erdos Problem #1034"
       lean: "Erdos1034DoubleNeighbors.erdos_1034_general_quarter_lower_bound"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally for all finite graphs"
-    - source: "Triangle degree-sum lower bound ((1 + sqrt(3)) / 2) |V| < deg(x) + deg(y) + deg(z)"
+      note: "Proves |V| + 6 < 4 |Y| unconditionally for all finite graphs with |V|^2 < 4 |E(G)|."
+    - source: "Original proof: Triangle degree-sum lower bound ((1 + sqrt(3)) / 2) |V| < deg(x) + deg(y) + deg(z)"
       lean: "Erdos1034DoubleNeighbors.erdos_1034_triangle_degree_sum_bound"
       module: "Solution"
       status: "proved"
-      note: "Proved unconditionally"
+      note: "Proves existence of a triangle with degree sum > ((1 + sqrt(3)) / 2) |V| whenever |V|^2 < 4 |E(G)|."
 
 acknowledgements: >-
-  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, Google DeepMind Formal Conjectures,
+  Thomas Bloom (erdosproblems.com), and the Palomar Registry maintainers.
