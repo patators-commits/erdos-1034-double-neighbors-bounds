@@ -1,0 +1,34 @@
+{
+  "title": "erdos-1034-double-neighbors-bounds",
+  "upload_type": "software",
+  "description": "<p>Machine-checked Lean 4.37.1 + Mathlib v4.37.1 formalization presenting unconditional all-finite-n lower bounds for Erdos-Faudree Problem #1034 on the number of vertices adjacent to at least two vertices of a triangle in graphs with |E(G)| &gt; |V|^2 / 4. Proves with zero flag-algebra certificates that every finite K_4-free graph with |V|^2 &lt; 4 |E(G)| contains a triangle T and double-neighbor set Y satisfying (sqrt(2) - 1) |V| &lt; |Y| (both for general Fintype V and in the Fin n / G.edgeSet.ncard signature matching Google DeepMind&#x27;s FormalConjectures/ErdosProblems/1034.lean), every finite graph with |V|^2 &lt; 4 |E(G)| satisfies |V| + 6 &lt; 4 |Y| for some triangle T, and every finite graph with |V|^2 &lt; 4 |E(G)| contains a triangle whose degree sum strictly exceeds ((1 + sqrt(3)) / 2) |V|.</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "math.CO",
+    "MSC 05C35",
+    "MSC 05C07"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/erdos-1034-double-neighbors-bounds",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
